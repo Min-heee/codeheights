@@ -120,7 +120,7 @@ const KO = /^ko([_-]|$)/i.test(process.env.LC_ALL || process.env.LC_MESSAGES || 
 const STRINGS = {
   en: { published: 'Published to your gist', failed: 'failed',
         unchanged: 'Nothing changed — left your gist as it is (no new public revision)',
-        created: 'Created a new public gist. Only numbers go up, and every gist revision stays public.',
+        created: 'Created a new public gist. Numbers (tokens, counts, cost estimate), model names, dates and your time zone go up, and every gist revision stays public.',
         memberYes: 'You are on the leaderboard:',
         memberNo: 'Not on the leaderboard yet (or joined with an older gist). Open this link and submit the join issue:',
         memberUnknown: 'Could not check the leaderboard (network). If you are not on it, join here:',
@@ -135,7 +135,7 @@ const STRINGS = {
         notReported: 'not reported by Codex', readFail: (n) => `Could not read ${n} log file(s) — figures are short by that much:` },
   ko: { published: '내 gist 에 올림', failed: '실패',
         unchanged: '바뀐 것이 없어 gist 를 그대로 뒀어요 (새 공개 수정 기록 없음)',
-        created: '새 공개 gist 를 만들었어요. 숫자만 올라가며, gist 의 수정 기록은 계속 공개로 남아요.',
+        created: '새 공개 gist 를 만들었어요. 숫자(토큰·횟수·환산액)·모델 이름·날짜·시간대가 올라가고, gist 의 수정 기록은 계속 공개로 남아요.',
         memberYes: '순위판에 참가 중이에요:',
         memberNo: '아직 순위판에 없어요(또는 예전 gist 로 참가돼 있어요). 아래 링크를 열어 참가 이슈를 제출해 주세요:',
         memberUnknown: '순위판 참가 여부를 확인하지 못했어요(네트워크). 순위판에 없다면 여기서 참가하세요:',
@@ -519,10 +519,10 @@ function collectGemini() {
 // ── 공개: 참가자 gist ───────────────────────────────────────────────────
 // 서버가 없다. 각자 자기 GitHub 계정의 공개 gist 에 숫자만 올리고, 순위판(GitHub Pages)이
 // docs/members.json 에 적힌 gist 들을 직접 읽는다. 모든 GitHub 호출은 gh CLI 를 거친다.
-export const REPO = 'Min-heee/token-meter';
-export const DEFAULT_SITE = 'https://min-heee.github.io/token-meter/';
+export const REPO = 'Min-heee/codeheights';
+export const DEFAULT_SITE = 'https://min-heee.github.io/codeheights/';
 export const GIST_FILE = 'token-meter.json';
-export const GIST_DESCRIPTION = 'token-meter — AI coding agent token usage (numbers only)';
+export const GIST_DESCRIPTION = 'Code Heights — AI coding agent token usage';
 export const MAX_GIST_BYTES = 256 * 1024;
 export const MAX_MODELS = 100;   // 순위판(board.mjs)·참가 검사(join-core.mjs)가 받는 모델 수 상한
 export const TOOLS = ['claude', 'codex', 'gemini'];

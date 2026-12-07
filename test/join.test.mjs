@@ -105,7 +105,8 @@ test('본문: 주소 여러 꼴과 id 만 있는 것에서 gist id 를 찾는다
     `https://api.github.com/gists/${ID}`,
     `git@gist.github.com:${ID}.git`,
     `[내 gist](https://gist.github.com/Min-heee/${ID})`,
-    `https://github.com/Min-heee/token-meter/issues/new?template=join.yml&title=join&gist=${ID}`,
+    `https://github.com/Min-heee/codeheights/issues/new?template=join.yml&title=join&gist=${ID}`,
+    `https://github.com/Min-heee/token-meter/issues/new?template=join.yml&title=join&gist=${ID}`,   // 옮기기 전 이름의 링크(GitHub가 넘겨요)
     `https://gist.github.com/deadbeefdeadbeefdeadbeef/${ID}`,            // 아이디가 16진수처럼 생겨도
     ID,
     ID.toUpperCase(),
@@ -119,7 +120,7 @@ test('본문: 주소 여러 꼴과 id 만 있는 것에서 gist id 를 찾는다
 
 test('본문: 쓸데없는 글·짧은 16진수·커밋 해시에서는 찾지 않는다', () => {
   for (const b of ['', null, undefined, '_No response_', 'hello', 'added faded decade', 'https://gist.github.com/Min-heee',
-    SHA, `https://github.com/Min-heee/token-meter/commit/${SHA}`, 'abc123', '0123456789abcdef012', `x${ID}y`]) {
+    SHA, `https://github.com/Min-heee/codeheights/commit/${SHA}`, 'abc123', '0123456789abcdef012', `x${ID}y`]) {
     assert.deepEqual(extractGistId(b), { ok: false, code: 'no_gist' }, String(b));
   }
 });
@@ -386,18 +387,18 @@ test('명단: 읽을 때 겹치는 login 은 하나로, 정렬, 깨진 줄은 �
 });
 
 // ── 댓글 ────────────────────────────────────────────────────────────────
-const SITE = 'https://min-heee.github.io/token-meter/';
+const SITE = 'https://min-heee.github.io/codeheights/';
 const FOOT_KO = '고친 뒤 이 이슈의 제목이나 본문을 수정(Edit)하거나, 닫았다가 다시 열면 다시 확인해요.';
 const FOOT_EN = 'Once fixed, edit this issue (or close and reopen it) and it will be checked again.';
 
 test('댓글: 성공 문구(그대로)', () => {
   const d = { login: 'Min-heee', author: 'Min-heee', site: SITE };
   assert.equal(commentFor({ ...d, code: 'joined', gist: ID }),
-`참가 완료! \`Min-heee\` 님의 gist(\`${ID}\`)를 순위판 명단에 넣었어요. 사이트에 보이기까지 몇 분 걸릴 수 있어요: ${SITE}
-앞으로 \`node collect.mjs --publish\` 로 올릴 때마다 순위판 숫자도 바뀌어요.
+`참가 완료! \`Min-heee\` 님의 gist(\`${ID}\`)를 코드하이츠 명단에 넣었어요. 사이트에 보이기까지 몇 분 걸릴 수 있어요: ${SITE}
+숫자를 새로 올리려면 사이트에서 복사한 python 한 줄을 다시 실행해요(에이전시티 앱은 설정 → 도시, 수집기는 \`node collect.mjs --publish\`).
 
-You're in! Added \`Min-heee\`'s gist (\`${ID}\`) to the leaderboard members list. It can take a few minutes to show up: ${SITE}
-From now on, every \`node collect.mjs --publish\` updates your numbers on the board.
+You're in! Added \`Min-heee\`'s gist (\`${ID}\`) to the Code Heights member list. It can take a few minutes to show up: ${SITE}
+To post new numbers, run the python line from the site again (Agencity app: Settings → City; collector: \`node collect.mjs --publish\`).
 
 <!-- token-meter-join:joined -->`);
 
@@ -445,19 +446,19 @@ ${FOOT_EN}
 <!-- token-meter-join:owner_mismatch -->`);
 
   assert.equal(commentFor({ code: 'no_gist' }),
-`본문에서 gist 주소나 ID를 찾지 못했어요. \`node collect.mjs --publish\` 가 보여 주는 참가 링크로 이슈를 열거나, gist 칸에 \`https://gist.github.com/<아이디>/<gist ID>\` 꼴로 적어 주세요.
+`본문에서 gist 주소나 ID를 찾지 못했어요. 사이트(${SITE})에서 복사한 python 한 줄(또는 에이전시티 앱, \`node collect.mjs --publish\`)이 여는 참가 링크로 이슈를 열거나, gist 칸에 \`https://gist.github.com/<아이디>/<gist ID>\` 꼴로 적어 주세요.
 ${FOOT_KO}
 
-Could not find a gist URL or ID in this issue. Open the join link that \`node collect.mjs --publish\` prints, or put something like \`https://gist.github.com/<login>/<gist id>\` in the gist field.
+Could not find a gist URL or ID in this issue. Open the join link that the python line from the site (${SITE}) opens (or the Agencity app, or \`node collect.mjs --publish\`), or put something like \`https://gist.github.com/<login>/<gist id>\` in the gist field.
 ${FOOT_EN}
 
 <!-- token-meter-join:no_gist -->`);
 
   assert.equal(commentFor({ code: 'bad_entries', path: 'entries[0].projects', why: 'unknown_key' }),
-`기록 칸이 잘못됐어요 — \`entries[0].projects\`: 올리면 안 되는 칸이에요. 최신 \`collect.mjs\` 로 다시 올려 주세요.
+`기록 칸이 잘못됐어요 — \`entries[0].projects\`: 올리면 안 되는 칸이에요. 사이트(${SITE})에서 python 한 줄을 새로 복사해(또는 최신 \`collect.mjs\`로) 다시 올려 주세요.
 ${FOOT_KO}
 
-An entry is malformed — \`entries[0].projects\`: a field that must not be published. Publish again with the latest \`collect.mjs\`.
+An entry is malformed — \`entries[0].projects\`: a field that must not be published. Copy the python line from the site (${SITE}) again and post (or use the latest \`collect.mjs\`).
 ${FOOT_EN}
 
 <!-- token-meter-join:bad_entries -->`);
@@ -519,7 +520,7 @@ test('댓글: 남이 정한 글자는 인라인 코드 안에 가둔다(백틱·
   assert.equal(code('x'.repeat(200)).length, 82);
   const text = commentFor({ code: 'bad_entries', path: 'entries[0].byModel.`@octocat`\n# 제목', why: 'not_number' });
   assert.ok(text.includes('`entries[0].byModel. @octocat  # 제목`'));
-  assert.equal(siteFor('Min-heee/token-meter'), SITE);
+  assert.equal(siteFor('Min-heee/codeheights'), SITE);
   assert.equal(siteFor('Someone/fork'), 'https://someone.github.io/fork/');
   assert.equal(siteFor(''), SITE_URL);
 });
@@ -630,8 +631,8 @@ test('realGit: 실패해도 던지지 않고 ok:false 를 돌려준다', () => {
 });
 
 // ── 전체 실행 (가짜 GitHub · 가짜 git) ──────────────────────────────────
-const ISSUE_API = (n = 7) => `https://api.github.com/repos/Min-heee/token-meter/issues/${n}`;
-const PAGES_API = 'https://api.github.com/repos/Min-heee/token-meter/pages/builds';
+const ISSUE_API = (n = 7) => `https://api.github.com/repos/Min-heee/codeheights/issues/${n}`;
+const PAGES_API = 'https://api.github.com/repos/Min-heee/codeheights/pages/builds';
 
 function scenario({ title = 'join', body = `### Gist 주소 또는 ID · Gist URL or ID\n\nhttps://gist.github.com/Min-heee/${ID}`,
   author = 'Min-heee', state = 'open', liveState, members = [], gistResp, routes = {} } = {}) {
@@ -639,7 +640,7 @@ function scenario({ title = 'join', body = `### Gist 주소 또는 ID · Gist UR
   const issue = { number: 7, title, body, state, user: { login: author } };
   const eventPath = path.join(dir, 'event.json');
   fs.writeFileSync(eventPath, JSON.stringify({
-    action: 'opened', issue, repository: { full_name: 'Min-heee/token-meter', default_branch: 'main' },
+    action: 'opened', issue, repository: { full_name: 'Min-heee/codeheights', default_branch: 'main' },
   }));
   const comments = [];
   const fetch = fakeFetch({
@@ -653,7 +654,7 @@ function scenario({ title = 'join', body = `### Gist 주소 또는 ID · Gist UR
   const remote = fakeRemote(membersPath);
   const logs = [];
   const env = {
-    GITHUB_EVENT_PATH: eventPath, GITHUB_REPOSITORY: 'Min-heee/token-meter',
+    GITHUB_EVENT_PATH: eventPath, GITHUB_REPOSITORY: 'Min-heee/codeheights',
     GITHUB_TOKEN: TOKEN, GITHUB_API_URL: 'https://api.github.com',
   };
   const go = (over = {}) => run({
@@ -724,7 +725,7 @@ test('run: 주인 다름 댓글에는 gist id·주인·이슈 연 사람이 그�
 });
 
 test('run: 탈퇴 → 명단에서 빼고 닫는다. 명단에 없으면 그렇게 알리고 닫는다', async () => {
-  const s = scenario({ title: 'Leave', body: '### 확인 · Confirm\n\n- [X] 순위판 명단에서 저를 빼 주세요', members: [M('alice'), M('min-heee', ID2)] });
+  const s = scenario({ title: 'Leave', body: '### 확인 · Confirm\n\n- [X] 코드하이츠 명단에서 저를 빼 주세요', members: [M('alice'), M('min-heee', ID2)] });
   try {
     const r = await s.go();
     assert.deepEqual(r, { action: 'leave', code: 'left', closed: true, exitCode: 0 });

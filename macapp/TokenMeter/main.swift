@@ -11,9 +11,9 @@ import ServiceManagement
 
 // ── 설정 ────────────────────────────────────────────────────────────────
 enum Config {
-    static let defaultSite = "https://min-heee.github.io/token-meter/"
+    static let defaultSite = "https://min-heee.github.io/codeheights/"
     /// 순위판 사이트(members.json 이 있는 GitHub Pages 폴더). 포크하거나 시험할 때만 바꾼다:
-    /// defaults write dev.tokenmeter.mac siteURL https://<아이디>.github.io/token-meter/
+    /// defaults write dev.tokenmeter.mac siteURL https://<아이디>.github.io/codeheights/
     /// (TM_SITE_URL 환경 변수가 먼저 — 시험이 설정 파일을 건드리지 않고 가짜 사이트를 물린다)
     static var siteURL: String {
         let s = ProcessInfo.processInfo.environment["TM_SITE_URL"] ?? pref("siteURL", defaultSite)
@@ -797,7 +797,7 @@ struct ContentView: View {
                 }
                 .pickerStyle(.menu).labelsHidden().fixedSize().controlSize(.small)
                 .disabled(!autoSubmit)
-                .help("이 간격마다 내 공개 gist 에 숫자만 올려요. 바뀐 것이 없으면 올리지 않아요. 처음 한 번은 위의 버튼으로 직접 올려야 시작해요")
+                .help("이 간격마다 내 공개 gist 에 숫자(토큰·횟수·환산액)·모델 이름·날짜·시간대를 올려요. 바뀐 것이 없으면 올리지 않아요. 처음 한 번은 위의 버튼으로 직접 올려야 시작해요")
                 Spacer()
                 Toggle("로그인 시 자동 실행", isOn: $launchAtLogin).toggleStyle(.checkbox)
                     .onChange(of: launchAtLogin) { on in
@@ -925,7 +925,7 @@ struct ConsentBox: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("순위판에 참가하려면").font(.system(size: 11, weight: .semibold)).foregroundColor(.primary)
-            Text("아래 버튼을 누르면 내 GitHub 계정에 공개 gist 를 만들어 토큰 숫자만 올려요. 이름·프로젝트·경로는 올라가지 않고, gist 의 수정 기록은 계속 공개로 남아요. 올린 뒤 나오는 ‘순위판에 참가하기’로 신청서를 한 번 내면 순위에 나와요."
+            Text("아래 버튼을 누르면 내 GitHub 계정에 공개 gist 를 만들어 숫자(토큰·횟수·환산액)·모델 이름·날짜·시간대를 올려요. 이름·프로젝트·경로는 올라가지 않고, gist 의 수정 기록은 계속 공개로 남아요. 올린 뒤 나오는 ‘순위판에 참가하기’로 신청서를 한 번 내면 순위에 나와요."
                  + (every.map { " 그다음부터는 \($0)마다 자동으로 올려요(바뀐 것이 없으면 올리지 않아요)." } ?? ""))
                 .fixedSize(horizontal: false, vertical: true)
             Text("터미널에서 gh auth login 으로 GitHub 에 로그인돼 있어야 해요.")

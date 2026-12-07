@@ -25,7 +25,7 @@ const skip = canRun ? false : '맥 + swiftc 가 있어야 합니다';
 
 const BUNDLE_ID = 'dev.tokenmeter.menubar.selftest';
 const GIST = '0123456789abcdef0123456789abcdef';
-const JOIN = `https://github.com/Min-heee/token-meter/issues/new?template=join.yml&title=join&gist=${GIST}`;
+const JOIN = `https://github.com/Min-heee/codeheights/issues/new?template=join.yml&title=join&gist=${GIST}`;
 
 let tmp, exe, home, binDir, fakeGh, trip, server, site;
 let members = { status: 200, body: JSON.stringify({ schema: 1, members: [] }) };   // 가짜 사이트의 members.json

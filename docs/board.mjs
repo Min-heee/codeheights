@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 토큰 계량기 — 순위판 공용 모듈 (사이트 · 맥 앱 · CLI 가 같이 쓴다)
+ * 코드하이츠(옛 이름 토큰 계량기) — 순위판 공용 모듈 (사이트 · 맥 앱 · CLI 가 같이 쓴다)
  *
  * 서버가 없다. 참가자 명단(members.json)을 읽고, 명단에 있는 사람마다 그 사람 계정의
  * 공개 gist(token-meter.json)를 직접 받아 순위를 낸다. 의존성 없음 — 브라우저와 Node 20+ 둘 다.
@@ -20,7 +20,7 @@
  */
 
 // ── 상수 ────────────────────────────────────────────────────────────────
-export const DEFAULT_BASE = 'https://min-heee.github.io/token-meter/';
+export const DEFAULT_BASE = 'https://min-heee.github.io/codeheights/';
 export const GIST_RAW = 'https://gist.githubusercontent.com/';
 export const FILE_NAME = 'token-meter.json';
 export const TOOLS = ['claude', 'codex', 'gemini'];
@@ -455,7 +455,7 @@ async function cli(argv) {
   if (json) { console.log(JSON.stringify(out)); return; }
 
   const tok = (n) => (n >= 1e8 ? (n / 1e8).toFixed(2) + '억' : n >= 1e4 ? (n / 1e4).toFixed(1) + '만' : String(Math.round(n)));
-  console.log(`토큰 계량기 순위 — 이번 주 총 토큰 (불러온 시각 ${new Date(out.fetchedAt).toLocaleString()})`);
+  console.log(`코드하이츠 순위 — 이번 주 총 토큰 (불러온 시각 ${new Date(out.fetchedAt).toLocaleString()})`);
   if (!out.people.length) console.log('  아직 참가자가 없습니다.');
   for (const p of out.people) {
     console.log(`  ${String(p.rank).padStart(3)}  ${p.login.padEnd(20)} ${tok(p.total.week).padStart(9)}   누적 ${tok(p.total.all).padStart(9)}   ${p.tools.join('+')}`);

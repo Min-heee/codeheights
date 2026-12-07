@@ -1,8 +1,8 @@
-# 순위판 참가 신청. scripts/join.mjs 가 제목(join)과 아래 gist 칸을 읽는다.
-# 수집기(node collect.mjs --publish)가 보여 주는 링크는 ?template=join.yml&title=join&gist=<id> 로
-# 이 칸(id: gist)을 미리 채운다 — id 를 바꾸면 그 링크가 빈 칸을 연다.
-name: 순위판 참가 · Join the leaderboard
-description: 내 gist를 순위판 명단에 올려요 · Put your gist on the leaderboard members list
+# 코드하이츠 참가 신청. scripts/join.mjs 가 제목(join)과 아래 gist 칸을 읽는다.
+# 참가 명령(bin/city_join.py)·에이전시티 앱·수집기(node collect.mjs --publish)가 여는 링크는
+# ?template=join.yml&title=join&gist=<id> 로 이 칸(id: gist)을 미리 채운다 — id 를 바꾸면 그 링크가 빈 칸을 연다.
+name: 코드하이츠 참가 · Join Code Heights
+description: 내 gist를 코드하이츠 명단에 올려요 · Put your gist on the Code Heights member list
 title: join
 labels: [join]
 body:
@@ -10,16 +10,16 @@ body:
     attributes:
       value: |
         **참가 방법**
-        1. 터미널에서 `node collect.mjs --publish` 를 실행해요(먼저 `gh auth login`). 내 GitHub 계정에 공개 gist `token-meter.json` 이 생겨요 — 토큰 숫자만 올라가요.
-        2. 그 명령이 보여 주는 참가 링크로 열면 아래 칸이 채워져 있어요. 그대로 **Submit new issue** 를 누르면 봇이 확인하고 명단에 넣은 뒤 이슈를 닫아요.
+        1. [코드하이츠 사이트](https://min-heee.github.io/codeheights/)의 ‘내 토큰 세어 보기’에서 python 한 줄을 복사해 터미널에 붙여 넣어요(에이전시티 앱을 쓰면 설정 → 도시에서 참가해요). 올라갈 내용을 먼저 보여 주고, y를 누르면 내 GitHub 계정의 공개 gist에 올린 뒤 이 신청 화면을 열어 줘요. 아래 칸이 채워져 있으니 그대로 **Submit new issue** 를 누르면 봇이 확인하고 명단에 넣은 뒤 이슈를 닫아요.
+        2. 다른 길: 터미널에서 `node collect.mjs --publish` 를 실행해요(먼저 `gh auth login`). 그 명령이 보여 주는 참가 링크로 열면 아래 칸이 채워져 있어요.
 
-        제목은 `join` 그대로 두세요. 무엇이 공개되는지는 [공개 범위 안내](https://min-heee.github.io/token-meter/privacy.html)에 있어요.
+        올라가는 것은 숫자(토큰·횟수·환산액), 모델 이름, 날짜, 시간대와 고른 나라예요. 에이전시티 앱으로 사무실을 공개하면 공개하기로 고른 사무실 요약도 같은 gist에 올라가요. 제목은 `join` 그대로 두세요. 무엇이 공개되는지는 [공개 범위 안내](https://min-heee.github.io/codeheights/privacy.html)에 있어요.
 
         **How to join**
-        1. Run `node collect.mjs --publish` in a terminal (after `gh auth login`). It creates a public gist `token-meter.json` in your GitHub account — numbers only.
-        2. Open the join link it prints; the field below is already filled in. Press **Submit new issue**, and a bot checks it, adds you and closes the issue.
+        1. On the [Code Heights site](https://min-heee.github.io/codeheights/), copy the python line from “Count my tokens” and paste it into a terminal (with the Agencity app, join from 설정 → 도시, Settings → City). It shows what will be posted first; type y and it posts to a public gist in your GitHub account, then opens this request with the field below already filled in. Press **Submit new issue**, and a bot checks it, adds you and closes the issue.
+        2. Another way: run `node collect.mjs --publish` in a terminal (after `gh auth login`) and open the join link it prints; the field below is already filled in.
 
-        Keep the title as `join`. See [what is published](https://min-heee.github.io/token-meter/privacy.html).
+        What goes up: numbers (tokens, counts, cost estimate), model names, dates, your time zone and the country you pick. If you share your office from the Agencity app, the office summary you chose to share goes into the same gist. Keep the title as `join`. See [what is published](https://min-heee.github.io/codeheights/privacy.html).
   - type: input
     id: gist
     attributes:

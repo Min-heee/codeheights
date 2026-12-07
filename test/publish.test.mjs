@@ -450,8 +450,8 @@ test('ghRunner: api 호출은 GH_HOST 와 상관없이 늘 github.com 으로 (�
 });
 
 test('joinUrl 은 계약대로', () => {
-  assert.equal(joinUrl('abc123'), 'https://github.com/Min-heee/token-meter/issues/new?template=join.yml&title=join&gist=abc123');
-  assert.equal(DEFAULT_SITE, 'https://min-heee.github.io/token-meter/');
+  assert.equal(joinUrl('abc123'), 'https://github.com/Min-heee/codeheights/issues/new?template=join.yml&title=join&gist=abc123');
+  assert.equal(DEFAULT_SITE, 'https://min-heee.github.io/codeheights/');
 });
 
 // ── 참가 여부 (가짜 fetch) ──────────────────────────────────────────────
@@ -516,7 +516,7 @@ test('처음 올리기: gist 를 새로 만들고(public), 숫자만 올리고, 
     assert.match(j.gist, /^f00d0+1$/);
     assert.equal(j.url, `https://gist.github.com/${j.gist}`);
     assert.equal(j.member, false);
-    assert.equal(j.joinUrl, `https://github.com/Min-heee/token-meter/issues/new?template=join.yml&title=join&gist=${j.gist}`);
+    assert.equal(j.joinUrl, `https://github.com/Min-heee/codeheights/issues/new?template=join.yml&title=join&gist=${j.gist}`);
 
     const calls = w.calls();
     assert.deepEqual(argvOf(calls), ['api user --jq .login', 'api --paginate gists?per_page=100', 'api -X POST gists --input -']);

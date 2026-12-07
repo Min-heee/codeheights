@@ -6,3 +6,6 @@ submission.json
 node_modules/
 .DS_Store
 *.tmp
+# 파이썬 시험·참가 스크립트가 만드는 캐시
+__pycache__/
+*.pyc

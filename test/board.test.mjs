@@ -1,4 +1,4 @@
-// 순위판 공용 모듈(docs/board.mjs)과 사이트(docs/index.html) 시험.
+// 순위판 공용 모듈(docs/board.mjs)과 예전 순위판 페이지(docs/board.html) 시험. 첫 화면 docs/index.html은 도시예요.
 // 실제 네트워크는 쓰지 않는다: 가짜 fetch 를 넣거나, 이 시험이 띄운 로컬 서버만 부른다
 // (CLI 는 preload 로 fetch 를 바꿔 gist 주소를 로컬로 돌리고, 그 밖의 주소는 막는다).
 
@@ -128,7 +128,7 @@ test('loadBoard: members.json 은 캐시를 깨서 받고, gist 는 정해진 ra
   assert.equal(m.init.cache, 'no-store');
   assert.equal(g.url, rawKey('alice', GID(1)));
   assert.equal(fetch.calls.length, 2);
-  assert.equal(DEFAULT_BASE, 'https://min-heee.github.io/token-meter/');
+  assert.equal(DEFAULT_BASE, 'https://min-heee.github.io/codeheights/');
 });
 
 test('loadBoard: 명단 자체를 못 읽으면 code 가 붙은 오류를 던진다', async () => {
@@ -435,10 +435,10 @@ test('모듈을 import 만 하면 CLI 가 돌지 않는다', async () => {
 });
 
 // ── 사이트 ──────────────────────────────────────────────────────────────
-test('사이트: docs/ 를 로컬에서 띄우면 index.html 의 모듈 import 가 board.mjs 로 풀린다', async () => {
+test('사이트: docs/ 를 로컬에서 띄우면 board.html 의 모듈 import 가 board.mjs 로 풀린다', async () => {
   const srv = await serve({ dir: DOCS, routes: { '/members.json': { schema: 1, members: [] } } });
   try {
-    const res = await fetch(`${srv.origin}/`);
+    const res = await fetch(`${srv.origin}/board.html`);
     assert.equal(res.status, 200);
     const html = await res.text();
 
@@ -469,7 +469,7 @@ test('사이트: docs/ 를 로컬에서 띄우면 index.html 의 모듈 import �
     const pr = await fetch(`${srv.origin}/privacy.html`);
     assert.equal(pr.status, 200);
     const privacy = await pr.text();
-    for (const keep of ['gist', 'token-meter.json', 'byDay', 'template=leave.yml', 'English', '수집하지 않습니다', 'collect nothing']) {
+    for (const keep of ['gist', 'token-meter.json', 'byDay', 'template=leave.yml', 'English', '수집하지 않아요', 'collect nothing']) {
       assert.ok(privacy.includes(keep), `privacy.html 에 ${keep} 가 없다`);
     }
     assert.equal(fs.statSync(path.join(DOCS, '.nojekyll')).size, 0);
@@ -605,11 +605,11 @@ test('검토: 크기 상한은 받으면서 센다 — Content-Length 가 없어
 });
 
 // ── 사이트 그리기(가짜 DOM) ───────────────────────────────────────────────
-// index.html 의 모듈 스크립트를 꺼내 board.mjs import 만 바꿔 끼우고, 아주 작은 가짜 DOM 에서 돌려 그려진 HTML 을 본다.
+// board.html 의 모듈 스크립트를 꺼내 board.mjs import 만 바꿔 끼우고, 아주 작은 가짜 DOM 에서 돌려 그려진 HTML 을 본다.
 async function renderSite(board, { open = null } = {}) {
   const vm = await import('node:vm');
   const mod = await import('../docs/board.mjs');
-  const html = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(DOCS, 'board.html'), 'utf8');
   const src = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
   const imp = /import\s*\{([^}]*)\}\s*from\s*"\.\/board\.mjs";/;
   assert.match(src, imp);
@@ -657,7 +657,7 @@ test('검토(사이트): 시각이 없는 gist 를 1970년으로 그리지 않�
 });
 
 test('검토(사이트): 띄어쓰기 없는 긴 모델 이름·시간대가 모바일 화면을 가로로 밀지 않게 줄 안에서 끊는다', () => {
-  const html = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(DOCS, 'board.html'), 'utf8');
   const rule = (sel) => { const m = html.match(new RegExp(`(?:^|\\n)${sel.replace(/[.*+?^${}()|[\]\\>]/g, '\\$&')}\\{([^}]*)\\}`)); return m ? m[1] : ''; };
   assert.match(rule('.meta'), /overflow-wrap:anywhere/);
   assert.match(rule('.dlinks>*'), /overflow-wrap:anywhere/);

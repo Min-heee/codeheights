@@ -1,5 +1,5 @@
 /**
- * 토큰 계량기 — 참가·탈퇴 처리의 판단 로직 (네트워크·파일 없음)
+ * 코드하이츠 — 참가·탈퇴 처리의 판단 로직 (네트워크·파일 없음)
  *
  * scripts/join.mjs(깃허브 액션)가 부른다. 여기에는 판단만 있고 입출력은 없다 —
  * 그래서 테스트가 가짜 gist·가짜 명단만으로 모든 갈래를 확인할 수 있다.
@@ -21,7 +21,7 @@ export const MAX_BYTES = 256 * 1024;       // token-meter.json 크기 상한
 export const MAX_MEMBERS = 2000;
 export const MAX_MODELS = 100;
 export const TOOLS = ['claude', 'codex', 'gemini'];
-export const SITE_URL = 'https://min-heee.github.io/token-meter/';
+export const SITE_URL = 'https://min-heee.github.io/codeheights/';
 export const RAW_HOST = 'https://gist.githubusercontent.com/';
 
 const LOGIN_RE = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;   // board.mjs 와 같다
@@ -347,10 +347,12 @@ const status = (s) => code(typeof s === 'number' ? `HTTP ${s}` : (s ?? 'unknown'
 const kb = (n) => Math.ceil(n / 1024);
 
 // 코드마다 [한국어, 영어]. d = 결과 + { login, author, site }
+// 다시 올리는 길은 참가 안내와 같은 차례예요: 사이트에서 복사한 python 한 줄이 먼저, collect.mjs는 둘째.
+// 영어 문단에는 한글을 넣지 않아요(시험이 봐요).
 const TEXT = {
   joined: (d) => [
-    `참가 완료! ${code(d.login)} 님의 gist(${code(d.gist)})를 순위판 명단에 넣었어요. 사이트에 보이기까지 몇 분 걸릴 수 있어요: ${d.site}\n앞으로 \`node collect.mjs --publish\` 로 올릴 때마다 순위판 숫자도 바뀌어요.`,
-    `You're in! Added ${code(d.login)}'s gist (${code(d.gist)}) to the leaderboard members list. It can take a few minutes to show up: ${d.site}\nFrom now on, every \`node collect.mjs --publish\` updates your numbers on the board.`,
+    `참가 완료! ${code(d.login)} 님의 gist(${code(d.gist)})를 코드하이츠 명단에 넣었어요. 사이트에 보이기까지 몇 분 걸릴 수 있어요: ${d.site}\n숫자를 새로 올리려면 사이트에서 복사한 python 한 줄을 다시 실행해요(에이전시티 앱은 설정 → 도시, 수집기는 \`node collect.mjs --publish\`).`,
+    `You're in! Added ${code(d.login)}'s gist (${code(d.gist)}) to the Code Heights member list. It can take a few minutes to show up: ${d.site}\nTo post new numbers, run the python line from the site again (Agencity app: Settings → City; collector: \`node collect.mjs --publish\`).`,
   ],
   replaced: (d) => [
     `gist를 바꿨어요. 이제 ${code(d.login)} 님의 숫자는 ${code(d.gist)} 에서 읽어요(전에는 ${code(d.prev)}).`,
@@ -368,9 +370,9 @@ const TEXT = {
     `${code(d.login)} 님은 명단에 없어서 바꿀 게 없어요. 올려 둔 gist가 있다면 직접 지워 주세요: https://gist.github.com/${d.login}`,
     `${code(d.login)} is not on the members list, so nothing changed. If you published a gist, please delete it yourself: https://gist.github.com/${d.login}`,
   ],
-  no_gist: () => [
-    '본문에서 gist 주소나 ID를 찾지 못했어요. `node collect.mjs --publish` 가 보여 주는 참가 링크로 이슈를 열거나, gist 칸에 `https://gist.github.com/<아이디>/<gist ID>` 꼴로 적어 주세요.',
-    'Could not find a gist URL or ID in this issue. Open the join link that `node collect.mjs --publish` prints, or put something like `https://gist.github.com/<login>/<gist id>` in the gist field.',
+  no_gist: (d) => [
+    `본문에서 gist 주소나 ID를 찾지 못했어요. 사이트(${d.site})에서 복사한 python 한 줄(또는 에이전시티 앱, \`node collect.mjs --publish\`)이 여는 참가 링크로 이슈를 열거나, gist 칸에 \`https://gist.github.com/<아이디>/<gist ID>\` 꼴로 적어 주세요.`,
+    `Could not find a gist URL or ID in this issue. Open the join link that the python line from the site (${d.site}) opens (or the Agencity app, or \`node collect.mjs --publish\`), or put something like \`https://gist.github.com/<login>/<gist id>\` in the gist field.`,
   ],
   multiple_gists: (d) => [
     `gist가 여러 개 적혀 있어요: ${d.ids.map(code).join(', ')}. 하나만 남겨 주세요.`,
@@ -385,28 +387,28 @@ const TEXT = {
     `This gist (${code(d.id)}) belongs to ${code(d.owner)}, but this issue was opened by ${code(d.author)}. You can only join with a gist in your own account.`,
   ],
   missing_file: (d) => [
-    `이 gist(${code(d.id)})에 \`token-meter.json\` 파일이 없어요. \`node collect.mjs --publish\` 로 다시 올려 주세요.`,
-    `This gist (${code(d.id)}) has no \`token-meter.json\` file. Run \`node collect.mjs --publish\` again.`,
+    `이 gist(${code(d.id)})에 \`token-meter.json\` 파일이 없어요. 사이트(${d.site})에서 복사한 python 한 줄(또는 \`node collect.mjs --publish\`)로 다시 올려 주세요.`,
+    `This gist (${code(d.id)}) has no \`token-meter.json\` file. Post again with the python line from the site (${d.site}), or with \`node collect.mjs --publish\`.`,
   ],
   too_large: (d) => [
     `\`token-meter.json\` 파일이 너무 커요(${kb(d.size)} KB, 최대 256 KB).`,
     `\`token-meter.json\` is too large (${kb(d.size)} KB, max 256 KB).`,
   ],
-  bad_json: () => [
-    '`token-meter.json` 파일을 JSON으로 읽지 못했어요. `node collect.mjs --publish` 로 다시 올려 주세요.',
-    '`token-meter.json` is not valid JSON. Run `node collect.mjs --publish` again.',
+  bad_json: (d) => [
+    `\`token-meter.json\` 파일을 JSON으로 읽지 못했어요. 사이트(${d.site})에서 복사한 python 한 줄(또는 \`node collect.mjs --publish\`)로 다시 올려 주세요.`,
+    `\`token-meter.json\` is not valid JSON. Post again with the python line from the site (${d.site}), or with \`node collect.mjs --publish\`.`,
   ],
   bad_schema: (d) => [
-    `\`token-meter.json\` 파일의 형식이 달라요 — ${code(d.path)}: ${why(d.why, 'ko')}. 최신 \`collect.mjs\` 로 다시 올려 주세요.`,
-    `\`token-meter.json\` has an unexpected format — ${code(d.path)}: ${why(d.why, 'en')}. Publish again with the latest \`collect.mjs\`.`,
+    `\`token-meter.json\` 파일의 형식이 달라요 — ${code(d.path)}: ${why(d.why, 'ko')}. 사이트(${d.site})에서 python 한 줄을 새로 복사해(또는 최신 \`collect.mjs\`로) 다시 올려 주세요.`,
+    `\`token-meter.json\` has an unexpected format — ${code(d.path)}: ${why(d.why, 'en')}. Copy the python line from the site (${d.site}) again and post (or use the latest \`collect.mjs\`).`,
   ],
   login_mismatch: (d) => [
     `\`token-meter.json\` 파일 안의 login(${code(d.login)})이 이슈를 연 사람(${code(d.author)})과 달라요.`,
     `The login inside \`token-meter.json\` (${code(d.login)}) does not match the issue author (${code(d.author)}).`,
   ],
   bad_entries: (d) => [
-    `기록 칸이 잘못됐어요 — ${code(d.path)}: ${why(d.why, 'ko')}. 최신 \`collect.mjs\` 로 다시 올려 주세요.`,
-    `An entry is malformed — ${code(d.path)}: ${why(d.why, 'en')}. Publish again with the latest \`collect.mjs\`.`,
+    `기록 칸이 잘못됐어요 — ${code(d.path)}: ${why(d.why, 'ko')}. 사이트(${d.site})에서 python 한 줄을 새로 복사해(또는 최신 \`collect.mjs\`로) 다시 올려 주세요.`,
+    `An entry is malformed — ${code(d.path)}: ${why(d.why, 'en')}. Copy the python line from the site (${d.site}) again and post (or use the latest \`collect.mjs\`).`,
   ],
   full: (d) => [
     `명단이 꽉 찼어요(최대 ${d.max ?? MAX_MEMBERS}명). 관리자에게 알려 주세요.`,

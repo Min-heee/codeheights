@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>개인정보 안내 · 토큰 계량기</title>
-<meta name="description" content="토큰 계량기에서 공개되는 것과 공개되지 않는 것, 그만두는 법 — What Token Meter publishes and how to leave">
+<title>개인정보 안내 · 코드하이츠</title>
+<meta name="description" content="코드하이츠에서 공개되는 것과 공개되지 않는 것, 그만두는 법 — What Code Heights publishes and how to leave">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
@@ -70,17 +70,25 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em;ba
 <body>
 <div class="wrap">
 <header class="mast">
-  <span class="eyebrow"><a href="./">← 토큰 계량기 · Token Meter</a></span>
+  <span class="eyebrow"><a href="./">← 코드하이츠 · Code Heights</a></span>
   <h1>개인정보 안내</h1>
   <p class="jump">한국어 · <a href="#en" lang="en">English below</a></p>
 </header>
 
 <section id="ko" lang="ko">
   <h2>한 줄 요약</h2>
-  <p class="lead">대화 내용은 나가지 않습니다. 토큰 <b>숫자</b>만 <b>내 GitHub 계정의 공개 gist</b>에 올라가고, 순위판은 그 gist를 읽기만 합니다.</p>
+  <p class="lead">대화 내용은 나가지 않아요. <b>숫자</b>(토큰·횟수·환산액), 모델 이름, 날짜, 시간대와 고른 나라가 <b>내 GitHub 계정의 공개 gist</b>에 올라가요. 에이전시티 앱으로 사무실을 공개하면, 공개하기로 고른 사무실 요약도 같은 gist에 올라가요. 도시와 순위판은 그 gist를 읽기만 해요.</p>
 
-  <h3>무엇이 공개되나</h3>
-  <p><code>node collect.mjs --publish</code>(또는 맥 앱)는 내 계정에 공개 gist 하나를 만들고, 그 안의 <code>token-meter.json</code> 파일에 아래 칸만 담습니다. 올리기 전에 매번 이 목록 밖의 칸을 걸러 내고, 256KB가 넘으면 올리지 않습니다.</p>
+  <h3>참가하는 길</h3>
+  <p>어느 길로 참가해도 올라가는 곳은 내 공개 gist 하나예요. 숫자는 늘 그 안의 <code>token-meter.json</code> 파일에 들어가요.</p>
+  <ul class="plain">
+    <li><b>python 한 줄</b> — 사이트 첫 화면의 ‘내 토큰 세어 보기’에서 복사한 명령(<code>bin/city_join.py</code>)이에요. 올리기 전에 올라갈 내용을 그대로 보여 주고 한 번 더 물어요. 나라를 고르면 같은 gist의 <code>agencity.json</code>에 나라만 적어요(다른 칸은 그대로 둬요). 저절로 다시 올리지 않아요.</li>
+    <li><b>에이전시티 앱</b> — 설정 → 도시에서 참가해요. 숫자를 올리고, ‘자동으로 올리기’를 켜면 1시간마다 숫자가 바뀌었을 때만 다시 올려요. 사무실을 공개하면 <code>agencity.json</code>에 아래 ‘사무실 요약’을 올려요.</li>
+    <li><b>수집기 직접 돌리기</b> — <code>node collect.mjs --publish</code>나 맥 메뉴바 앱이에요. <code>token-meter.json</code>만 올려요.</li>
+  </ul>
+
+  <h3>무엇이 공개되나: 숫자 파일(token-meter.json)</h3>
+  <p>세 길 모두 같은 칸만 담아요. 올리기 전에 매번 이 목록 밖의 칸을 걸러 내고, 256KB가 넘으면 올리지 않아요.</p>
   <ul class="fields">
     <li><span class="k"><code>login</code></span><span>GitHub 아이디</span></li>
     <li><span class="k"><code>updatedAt</code></span><span>올린 시각</span></li>
@@ -90,7 +98,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em;ba
   <ul class="fields">
     <li><span class="k"><code>tool</code></span><span>도구 이름</span></li>
     <li><span class="k"><code>generatedAt</code></span><span>수집한 시각</span></li>
-    <li><span class="k"><code>tz</code></span><span>컴퓨터의 시간대 이름(예: Asia/Seoul)</span></li>
+    <li><span class="k"><code>tz</code></span><span>컴퓨터의 시간대 이름(예: Asia/Seoul). 나라를 안 골라도 올라가요</span></li>
     <li><span class="k"><code>range</code></span><span>첫 활동일 · 마지막 활동일 · 활동한 날 수</span></li>
     <li><span class="k"><code>totals</code></span><span>입력 · 출력 · 캐시 쓰기 · 캐시 읽기 · 총 토큰 · API 환산 금액 · 응답 수</span></li>
     <li><span class="k"><code>messages</code>, <code>sessions</code>, <code>subagents</code></span><span>응답 · 세션 · 서브에이전트 개수</span></li>
@@ -99,42 +107,62 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em;ba
     <li><span class="k"><code>byDay</code></span><span>날짜별 [총 토큰, 출력 토큰, API 환산]</span></li>
     <li><span class="k"><code>estimated</code></span><span>단가표에 없는 모델이 섞였는지(예/아니오)</span></li>
   </ul>
-  <p>숫자뿐이지만 알 수 있는 것도 있습니다: <b>어느 날 일했는지</b>(날짜별 기록), <b>대략 어느 지역인지</b>(시간대 이름), <b>어떤 모델을 쓰는지</b>(모델 이름). 도구에 직접 설정한 모델 이름(예: Codex 사용자 지정 모델, 회사 안에서 붙인 배포 이름)도 그대로 공개되니, 숨기고 싶은 이름이라면 참가 전에 확인하세요.</p>
+  <p>이 칸들로 알 수 있는 것도 있어요: <b>어느 날 일했는지</b>(날짜별 기록), <b>대략 어느 지역인지</b>(시간대 이름), <b>어떤 모델을 쓰는지</b>(모델 이름). 도구에 직접 설정한 모델 이름(예: Codex 사용자 지정 모델, 회사 안에서 붙인 배포 이름)도 그대로 공개되니, 숨기고 싶은 이름이라면 참가 전에 확인해요.</p>
+
+  <h3>무엇이 공개되나: 나라와 사무실 요약(agencity.json)</h3>
+  <p>나라를 고르거나 에이전시티 앱으로 사무실을 공개했을 때만 생겨요. 도시는 이 파일로 건물의 나라 구역과 카드 내용을 정해요.</p>
+  <ul class="fields">
+    <li><span class="k">나라</span><span>직접 고른 두 글자 나라 코드(예: KR). 시간대로 짐작하지 않아요. 언제든 바꾸거나 뺄 수 있어요</span></li>
+    <li><span class="k">소개 · 동네</span><span>앱에서 적은 소개 한 줄과 고른 동네(앱·웹·데이터 등). 층 공개 범위와 상관없이 함께 나가요</span></li>
+    <li><span class="k">층: 비공개 · 건물만</span><span>층 정보는 나가지 않아요. 건물은 숫자로 따로 서요</span></li>
+    <li><span class="k">층: 층 이름</span><span>층 번호, 공개용 층 이름과 소개, 동네</span></li>
+    <li><span class="k">층: 둘러보기</span><span>층 이름에 더해 책상마다 역할 이름과 상태(일하는 중 · 대기 · 회의 중 · 막힘). public.json에서 따로 켜면 책상마다 ‘지금 하는 일’ 한 줄과 업무판 제목(10개까지)도 나가요(앱 화면에서는 켜지 않아요)</span></li>
+  </ul>
+  <p>앱은 올리기 전에 나갈 내용을 미리 보여 줘요. 경로·주소·메일·전화번호 같은 모양은 지우거나 그 줄을 빼지만, 사람 이름은 자동으로 다 찾지 못해요. 켜기 전에 미리보기를 꼭 읽어요.</p>
 
   <h3>공개되지 않는 것</h3>
   <ul class="plain">
-    <li>대화 내용 · 프롬프트 · 답변 · 코드 (수집기가 내 컴퓨터의 세션 로그를 읽기는 하지만, 거기서 토큰 숫자·모델 이름·날짜만 골라 내고 내용은 어디에도 보내지 않습니다)</li>
+    <li>대화 내용 · 프롬프트 · 답변 · 코드 (수집기가 내 컴퓨터의 세션 로그를 읽기는 하지만, 위 칸에 들어갈 값만 골라 내고 내용은 어디에도 보내지 않아요)</li>
     <li>파일 경로 · 작업 폴더 · 프로젝트 이름과 개수</li>
     <li>세션 id · 컴퓨터 사용자 이름 · 닉네임</li>
+    <li>사무실의 대화 · 결재 · 보고서 · 회의록</li>
     <li>그 밖의 진단 정보</li>
   </ul>
 
-  <h3>gist 수정 기록은 계속 공개로 남습니다</h3>
-  <div class="warn">GitHub gist는 고칠 때마다 <b>이전 판(revision)을 남기고, 누구나 볼 수 있습니다</b>. 수집기가 다시 올릴 때마다 판이 하나씩 쌓입니다. 판 하나만 지울 수는 없고, gist를 통째로 지워야 사라집니다. 지우기 전에 누가 복사해 둔 것까지는 막을 수 없습니다.</div>
-  <p>참가 명단(<code>members.json</code>)은 이 저장소에 커밋됩니다. 명단에서 빠져도 <b>저장소 기록에는 GitHub 아이디와 gist id가 남고</b>, 참가·탈퇴 이슈도 공개입니다.</p>
+  <h3>gist 수정 기록은 계속 공개로 남아요</h3>
+  <div class="warn">GitHub gist는 고칠 때마다 <b>이전 판(revision)을 남기고, 누구나 볼 수 있어요</b>. 다시 올릴 때마다 판이 하나씩 쌓여요. 바꾸거나 뺀 나라도 지난 판에는 남아요. 판 하나만 지울 수는 없고, gist를 통째로 지워야 사라져요. 지우기 전에 누가 복사해 둔 것까지는 막을 수 없어요.</div>
+  <p>gist 설명 글은 ‘Code Heights — AI coding agent token usage’예요. 참가 명단(<code>members.json</code>)은 이 저장소에 커밋돼요. 명단에서 빠져도 <b>저장소 기록에는 GitHub 아이디와 gist id가 남고</b>, 참가·탈퇴 이슈도 공개예요.</p>
 
   <h3>그만두는 법</h3>
   <ol class="howto">
-    <li><b>탈퇴 이슈 열기</b> — <a href="https://github.com/Min-heee/token-meter/issues/new?template=leave.yml&amp;title=leave" target="_blank" rel="noopener">탈퇴 신청서</a>를 제출하면 자동으로 명단에서 빠집니다.</li>
-    <li><b>gist 지우기</b> — <a href="https://gist.github.com/" target="_blank" rel="noopener">gist.github.com</a>에서 token-meter gist를 열어 Delete, 또는 터미널에서 <code>gh gist delete &lt;gist id&gt;</code>.</li>
-    <li><b>다시 올라가지 않게</b> — 맥 앱을 쓴다면 아래의 ‘올리기’ 체크를 풀거나 앱을 끄세요(고른 간격 — 10분~6시간 — 마다, 숫자가 바뀌었을 때만 올립니다). 수집기가 기억해 둔 gist id는 <code>~/.token-meter/gist.json</code>에 있습니다 — 지워도 됩니다.</li>
+    <li><b>다시 올라가지 않게</b> — 에이전시티 앱에서 ‘자동으로 올리기’를 켰다면 먼저 꺼요(설정 → 도시). 명단에서 빠지면 그 칸이 안 보여요. 맥 메뉴바 앱을 쓴다면 ‘올리기’ 체크를 풀거나 앱을 꺼요(고른 간격 — 10분~6시간 — 마다, 숫자가 바뀌었을 때만 올려요). 수집기가 기억해 둔 gist id는 <code>~/.token-meter/gist.json</code>에 있어요. 지워도 돼요. python 한 줄은 저절로 올리지 않아요.</li>
+    <li><b>탈퇴 이슈 열기</b> — 참가한 GitHub 계정으로 <a href="https://github.com/Min-heee/codeheights/issues/new?template=leave.yml&amp;title=leave" target="_blank" rel="noopener">탈퇴 신청서</a>를 열어 확인 칸에 체크하고 제출하면, 몇 분 뒤 명단과 도시에서 빠져요.</li>
+    <li><b>gist 지우기</b> — <a href="https://gist.github.com/" target="_blank" rel="noopener">gist.github.com</a>에서 token-meter.json이 든 gist를 열어 Delete를 누르거나, 터미널에서 <code>gh gist delete &lt;gist id&gt;</code>를 실행해요.</li>
   </ol>
 
-  <h3>이 사이트와 아이폰 앱(준비 중)은 아무것도 수집하지 않습니다</h3>
-  <p>서버가 없습니다. 쿠키·분석 도구·로그인·계정도 없습니다. 브라우저에 저장하는 건 언어 선택 하나뿐입니다. 순위판은 명단과 각자의 gist를 <b>읽기만</b> 하고, 아이폰 앱(준비 중)도 마찬가지입니다.</p>
-  <p>다만 페이지를 열면 브라우저가 GitHub(이 페이지 · 명단 · gist · 프로필 사진)와 Google Fonts(글꼴)에서 파일을 받아 오므로, 두 회사는 보통의 접속 기록(IP 주소 등)을 볼 수 있습니다. 이건 각 회사의 개인정보 처리방침을 따릅니다.</p>
+  <h3>이 사이트와 아이폰 앱(준비 중)은 아무것도 수집하지 않아요</h3>
+  <p>서버가 없어요. 쿠키·분석 도구·로그인·계정도 없어요. 브라우저에는 언어 선택과, 참가 명령이나 에이전시티 앱이 연 내 주소(#me로 끝나요)로 정한 내 아이디(‘나’)를 <b>이 브라우저에만</b> 저장해요(어디로도 보내지 않아요). ‘나’는 도시의 내 카드에서 ‘내가 아니에요’를 누르면 지워지고, 둘 다 지우려면 브라우저 설정에서 이 사이트의 데이터를 지워요. 도시와 순위판은 명단과 각자의 gist를 <b>읽기만</b> 하고, 아이폰 앱(준비 중)도 마찬가지예요.</p>
+  <p>다만 페이지를 열면 브라우저가 GitHub(이 페이지 · 명단 · gist · 프로필 사진)와 Google Fonts(글꼴)에서 파일을 받아 오므로, 두 회사는 보통의 접속 기록(IP 주소 등)을 볼 수 있어요. 이건 각 회사의 개인정보 처리방침을 따라요.</p>
 
   <h3>문의</h3>
-  <p>궁금한 점은 <a href="https://github.com/Min-heee/token-meter/issues" target="_blank" rel="noopener">저장소 이슈</a>로 남겨 주세요.</p>
-  <p class="stamp">2026-10-14 기준</p>
+  <p>궁금한 점은 <a href="https://github.com/Min-heee/codeheights/issues" target="_blank" rel="noopener">저장소 이슈</a>로 남겨 주세요.</p>
+  <p class="stamp">2026-12-07 기준</p>
 </section>
 
 <section id="en" lang="en">
   <h2>Privacy, in English</h2>
-  <p class="lead">Your conversations never leave your machine. Only token <b>numbers</b> go to <b>a public gist in your own GitHub account</b>, and the leaderboard only reads that gist.</p>
+  <p class="lead">Your conversations never leave your machine. <b>Numbers</b> (tokens, counts, cost estimate), model names, dates, your time zone and the country you pick go to <b>a public gist in your own GitHub account</b>. If you share your office from the Agencity app, the office summary you chose to share goes into the same gist. The city and the leaderboard only read that gist.</p>
 
-  <h3>What is published</h3>
-  <p><code>node collect.mjs --publish</code> (or the Mac app) creates one public gist in your account with a single file, <code>token-meter.json</code>, holding only the fields below. Everything else is filtered out before every upload, and nothing over 256 KB is uploaded.</p>
+  <h3>Ways to join</h3>
+  <p>Whichever way you join, everything goes to one public gist of yours. The numbers always go into its <code>token-meter.json</code> file.</p>
+  <ul class="plain">
+    <li><b>One python line</b> — the command you copy from “Count my tokens” on the front page (<code>bin/city_join.py</code>). Before anything goes up, it shows exactly what will be posted and asks once more. If you pick a country, it writes only the country into <code>agencity.json</code> in the same gist (other fields stay as they are). It never uploads on its own.</li>
+    <li><b>The Agencity app</b> — join from 설정 → 도시 (Settings → City). It posts your numbers, and with 자동으로 올리기 (auto upload) on, it posts again every hour, only when the numbers changed. If you share your office, it posts the office summary below to <code>agencity.json</code>.</li>
+    <li><b>Running the collector yourself</b> — <code>node collect.mjs --publish</code> or the Mac menu bar app. It posts <code>token-meter.json</code> only.</li>
+  </ul>
+
+  <h3>What is published: the numbers file (token-meter.json)</h3>
+  <p>All three ways hold the same fields. Everything else is filtered out before every upload, and nothing over 256 KB is uploaded.</p>
   <ul class="fields">
     <li><span class="k"><code>login</code></span><span>your GitHub login</span></li>
     <li><span class="k"><code>updatedAt</code></span><span>when it was uploaded</span></li>
@@ -144,7 +172,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em;ba
   <ul class="fields">
     <li><span class="k"><code>tool</code></span><span>tool name</span></li>
     <li><span class="k"><code>generatedAt</code></span><span>when it was collected</span></li>
-    <li><span class="k"><code>tz</code></span><span>your computer's time zone name (e.g. Asia/Seoul)</span></li>
+    <li><span class="k"><code>tz</code></span><span>your computer's time zone name (e.g. Asia/Seoul), published even if you don't pick a country</span></li>
     <li><span class="k"><code>range</code></span><span>first and last active day, number of active days</span></li>
     <li><span class="k"><code>totals</code></span><span>input · output · cache write · cache read · total tokens · API-equivalent cost · responses</span></li>
     <li><span class="k"><code>messages</code>, <code>sessions</code>, <code>subagents</code></span><span>counts of responses, sessions and subagents</span></li>
@@ -153,34 +181,46 @@ code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em;ba
     <li><span class="k"><code>byDay</code></span><span>per date: [total tokens, output tokens, API-equivalent]</span></li>
     <li><span class="k"><code>estimated</code></span><span>whether a model missing from the price table was involved (yes/no)</span></li>
   </ul>
-  <p>Numbers still say something: <b>which days you worked</b> (daily records), <b>roughly where you are</b> (time zone name) and <b>which models you use</b> (model names). A model name you configured yourself (for example a custom Codex model or an internal deployment name at work) is published as is, so check it before joining if it should stay private.</p>
+  <p>These fields still say something: <b>which days you worked</b> (daily records), <b>roughly where you are</b> (time zone name) and <b>which models you use</b> (model names). A model name you configured yourself (for example a custom Codex model or an internal deployment name at work) is published as is, so check it before joining if it should stay private.</p>
+
+  <h3>What is published: country and office summary (agencity.json)</h3>
+  <p>This file exists only if you pick a country or share your office from the Agencity app. The city uses it for your building's country zone and your card.</p>
+  <ul class="fields">
+    <li><span class="k">Country</span><span>the two-letter code you picked yourself (e.g. KR). Never guessed from your time zone. You can change or remove it anytime</span></li>
+    <li><span class="k">Intro · district</span><span>the one-line intro you wrote in the app and the district you picked (app, web, data…). Published whatever your floor levels are</span></li>
+    <li><span class="k">Floor: private · building only</span><span>no floor details. Your building still stands from your numbers</span></li>
+    <li><span class="k">Floor: floor name</span><span>floor number, public floor name and summary, district</span></li>
+    <li><span class="k">Floor: tour</span><span>the floor name plus each desk's role name and status (working · idle · in a meeting · blocked). If you turn them on in public.json, each desk's current task line and the board titles (up to 10) go too (the app screen doesn't turn these on)</span></li>
+  </ul>
+  <p>The app shows a preview of what will go out before posting. It removes things shaped like paths, addresses, emails and phone numbers, or drops that line, but it can't catch every person's name. Read the preview before you turn things on.</p>
 
   <h3>What is never published</h3>
   <ul class="plain">
-    <li>conversations, prompts, replies, code (the collector reads your local session logs, but keeps only token counts, model names and dates, and sends no content anywhere)</li>
+    <li>conversations, prompts, replies, code (the collector reads your local session logs, but keeps only the values for the fields above, and sends no content anywhere)</li>
     <li>file paths, working folders, project names or project counts</li>
     <li>session ids, your computer user name, nicknames</li>
+    <li>your office's chats, approvals, reports and meeting notes</li>
     <li>any other diagnostics</li>
   </ul>
 
   <h3>Gist revisions stay public</h3>
-  <div class="warn">A GitHub gist <b>keeps every earlier revision, and anyone can read them</b>. Each re-upload adds one. You cannot delete a single revision — only the whole gist — and nothing can undo a copy someone made before you deleted it.</div>
-  <p>The member list (<code>members.json</code>) is committed to this repository. Leaving removes you from the list, but <b>your login and gist id stay in the repository history</b>, and join/leave issues are public too.</p>
+  <div class="warn">A GitHub gist <b>keeps every earlier revision, and anyone can read them</b>. Each re-upload adds one. A country you changed or removed stays in older revisions. You cannot delete a single revision — only the whole gist — and nothing can undo a copy someone made before you deleted it.</div>
+  <p>The gist description is “Code Heights — AI coding agent token usage”. The member list (<code>members.json</code>) is committed to this repository. Leaving removes you from the list, but <b>your login and gist id stay in the repository history</b>, and join/leave issues are public too.</p>
 
   <h3>How to leave</h3>
   <ol class="howto">
-    <li><b>Open a leave issue</b> — submit the <a href="https://github.com/Min-heee/token-meter/issues/new?template=leave.yml&amp;title=leave" target="_blank" rel="noopener">leave form</a> and you are removed from the list automatically.</li>
-    <li><b>Delete the gist</b> — open your token-meter gist on <a href="https://gist.github.com/" target="_blank" rel="noopener">gist.github.com</a> and choose Delete, or run <code>gh gist delete &lt;gist id&gt;</code>.</li>
-    <li><b>Stop re-uploading</b> — if you use the Mac app, untick “올리기” (upload) or quit it (it uploads at the interval you chose — 10 minutes to 6 hours — and only when the numbers changed). The collector remembers your gist id in <code>~/.token-meter/gist.json</code>; you can delete that file.</li>
+    <li><b>Stop re-uploading</b> — if you turned on 자동으로 올리기 (auto upload) in the Agencity app, turn it off first (설정 → 도시, Settings → City); once you're off the list, that box is hidden. If you use the Mac menu bar app, untick “올리기” (upload) or quit it (it uploads at the interval you chose — 10 minutes to 6 hours — and only when the numbers changed). The collector remembers your gist id in <code>~/.token-meter/gist.json</code>; you can delete that file. The python line never uploads on its own.</li>
+    <li><b>Open a leave issue</b> — while signed in as the account you joined with, open the <a href="https://github.com/Min-heee/codeheights/issues/new?template=leave.yml&amp;title=leave" target="_blank" rel="noopener">leave form</a>, tick the confirm box and submit it. A few minutes later you're off the list and out of the city.</li>
+    <li><b>Delete the gist</b> — open the gist with your token-meter.json on <a href="https://gist.github.com/" target="_blank" rel="noopener">gist.github.com</a> and choose Delete, or run <code>gh gist delete &lt;gist id&gt;</code>.</li>
   </ol>
 
   <h3>This site and the iPhone app (coming) collect nothing</h3>
-  <p>There is no server, and no cookies, analytics, sign-in or accounts. The only thing stored in your browser is your language choice. The leaderboard only <b>reads</b> the member list and each gist, and so will the iPhone app (coming).</p>
+  <p>There is no server, and no cookies, analytics, sign-in or accounts. Your browser stores your language choice and, if you opened your own link (ending in #me) from the join command or the Agencity app, your login as “you”, <b>in this browser only</b> (it's never sent anywhere). Clear “you” with “This isn’t me” on your card in the city, or clear this site's data in your browser settings to remove both. The city and the leaderboard only <b>read</b> the member list and each gist, and so will the iPhone app (coming).</p>
   <p>Opening the page does make your browser download files from GitHub (this page, the member list, the gists, profile pictures) and Google Fonts (typefaces), so those two companies see ordinary request data such as your IP address, under their own privacy policies.</p>
 
   <h3>Questions</h3>
-  <p>Open an <a href="https://github.com/Min-heee/token-meter/issues" target="_blank" rel="noopener">issue on the repository</a>.</p>
-  <p class="stamp">As of 2026-10-14</p>
+  <p>Open an <a href="https://github.com/Min-heee/codeheights/issues" target="_blank" rel="noopener">issue on the repository</a>.</p>
+  <p class="stamp">As of 2026-12-07</p>
 </section>
 </div>
 </body>

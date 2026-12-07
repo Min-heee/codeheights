@@ -2,9 +2,9 @@
 # (제목이 join/leave 가 아니면 봇은 손대지 않는다).
 blank_issues_enabled: true
 contact_links:
-  - name: 순위판 보기 · Leaderboard
-    url: https://min-heee.github.io/token-meter/
-    about: 지금 순위 · Current standings
+  - name: 코드하이츠 보기 · Code Heights
+    url: https://min-heee.github.io/codeheights/
+    about: 도시와 지금 순위 · The city and current standings
   - name: 무엇이 공개되나요 · What is published
-    url: https://min-heee.github.io/token-meter/privacy.html
-    about: 숫자만 올라가요 — 올라가는 칸 전부 · Numbers only — every published field
+    url: https://min-heee.github.io/codeheights/privacy.html
+    about: 숫자·모델 이름·날짜·시간대·고른 나라 — 올라가는 칸 전부 · Numbers, model names, dates, time zone, your country — every published field
